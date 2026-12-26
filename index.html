@@ -82,10 +82,17 @@ nav b,nav li{flex:none}nav li a{display:flex;align-items:center;height:44px;padd
 .f .shot{align-self:end;height:clamp(300px,36vw,440px);overflow:hidden;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 18px 50px rgb(0 0 0/.18)}
 .f .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .f li{border-top:1px solid var(--line);padding-block:10px}.f ul{width:100%}
-.f .chat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:clamp(18px,2.4vw,32px);background:light-dark(#dfe9f3,#17212b);font-size:16px;line-height:1.4;height:auto;min-height:clamp(300px,36vw,440px)}
-.chat p{max-width:86%;padding:10px 15px;border-radius:18px;background:var(--tile)}.chat .me{align-self:flex-end;background:#0068d1;color:#fff}
-.chat div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(340px,86%)}
-.chat span{padding:9px 0;border-radius:10px;text-align:center;font-weight:600;background:#1d7a3a;color:#fff}.chat .no{background:light-dark(#c3ccd6,#33404d);color:light-dark(#4a5560,#aab6c2);text-decoration:line-through}
+.f .chat{height:auto;display:flex;flex-direction:column;background:light-dark(#dfe9f3,#17212b);font-size:16px;line-height:1.4}
+.steps{display:flex;gap:4px;padding:12px;background:var(--tile);font-size:13px;overflow-x:auto;scrollbar-width:none}
+.f .steps li{flex:1 0 auto;border:0;padding:5px 7px;border-radius:99px;text-align:center;color:var(--sub);white-space:nowrap;transition:background .2s,color .2s}.f .steps .on{background:#0068d1;color:#fff}
+.log{height:clamp(340px,calc(560px - 16vw),500px);overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.log>:first-child{margin-top:auto}
+.log p{max-width:86%;padding:9px 14px;border-radius:18px;background:var(--tile);overflow-wrap:anywhere}.log .me{align-self:flex-end;background:#0068d1;color:#fff}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;width:100%}
+.seats button{min-height:54px;padding:6px;border:0;border-radius:12px;background:#1d7a3a;color:#fff;font:inherit;font-weight:600;font-size:15px;line-height:1.25;cursor:pointer}.seats small{display:block;font-size:12px;font-weight:400}
+.seats button:disabled{cursor:default}.seats .no{background:light-dark(#c3ccd6,#33404d);color:light-dark(#46515c,#b4bfca)}.seats .mine{background:#0068d1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;min-height:56px}.chips button{min-height:44px;padding:8px 16px;border:1px solid var(--link);border-radius:99px;background:var(--tile);color:var(--link);font:inherit;cursor:pointer}
+.say{display:flex;gap:8px;padding:12px 16px;background:var(--tile)}.say input{flex:1;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:inherit}.say button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#0068d1;color:#fff;font:inherit;cursor:pointer}
 .api{margin-top:auto;padding-block:24px 34px;display:grid;gap:9px;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .api li{display:flex;gap:12px;align-items:center}.api b{flex:none;width:74px;text-align:center;padding:4px 0;border-radius:7px;background:#0071e3;color:#fff;font-size:13px;font-weight:600}
 .api .p{background:#1d7a3a}.api .u{background:#9a5200}.api .d{background:#c9251b}
@@ -184,9 +191,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <ul class="sub"><li>Runs on a local language model through Ollama</li><li>PostgreSQL row-level security limits each patient to their own record</li><li>Built with FastAPI on a synthetic dataset of 278,701 patients</li></ul>
       <a href="https://github.com/M-R-Sabbir/Medical_bot_AI/tree/main/hospital_chatbot_handoff">View on GitHub ›</a></div>
       <div class="shot"><img src="img/carepath.jpg" width="1520" height="920" alt="CarePath login screen with a notice that it gives guidance, not medical advice"></div></article>
-    <article class="f"><div class="stack"><h3>Restaurant booking bot</h3><p>A Telegram bot that takes restaurant bookings automatically. Customers message the restaurant and book a table in the same chat.</p>
-      <ul class="sub"><li>Shows which tables are empty and which ones the customer can book</li><li>Makes the booking from the conversation, without staff stepping in</li><li>Built with n8n, an AI agent and Telegram</li></ul></div>
-      <div class="shot chat" role="img" aria-label="Illustration of a Telegram chat: a customer asks for a table for four, the bot shows which tables are free, and the customer books table 6"><p class="me">Hi, a table for 4 tomorrow at 7 PM?</p><p>These tables are free at 7 PM:</p><div><span>T3</span><span class="no">T4</span><span>T6</span><span class="no">T7</span></div><p class="me">T6, please.</p><p>Done. Table T6 is booked for 4, tomorrow at 7 PM.</p></div></article>
+    <article class="f" id="booking-bot"><div class="stack"><h3>Restaurant booking bot</h3><p>A Telegram bot that takes restaurant bookings automatically. Customers message the restaurant and book a table in the same chat.</p>
+      <ul class="sub"><li>Shows which tables are empty and which ones the customer can book</li><li>Makes the booking from the conversation, without staff stepping in</li><li>Built with n8n, an AI agent and Telegram</li></ul>
+      <p><b>Try it:</b> book a table in the chat.</p><p class="sub" style="font-size:14px">This is a simulation with sample tables. It runs in your browser and is not connected to the real bot.</p></div>
+      <div class="shot chat"><ol class="steps" aria-label="What the workflow is doing" style="list-style:none;margin:0"><li>Message</li><li>AI agent</li><li>Tables</li><li>Book</li><li>Reply</li></ol>
+        <div class="log" id="blog" role="log" tabindex="0" aria-label="Booking chat"></div><div class="chips" id="bchips"></div>
+        <form class="say" id="bform"><input id="bin" aria-label="Message the booking bot" placeholder="Table for 4 at 7 PM" autocomplete="off" maxlength="120"><button>Send</button></form></div></article>
   </div>
   <div class="proj">
     <div class="t"><h3>Patient records API</h3><p class="sub">A FastAPI learning project: create, read, sort, update and delete records, with Pydantic validation and automatic BMI.</p><a href="https://github.com/M-R-Sabbir/FastAPI_Learning-">View on GitHub ›</a>
@@ -195,7 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <div class="t"><h3>E-commerce analysis and regression</h3><p class="sub">Cleaned and analysed e-commerce data. scikit-learn regression, evaluated with RMSE and R².</p><svg id="reg" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
     <div class="t"><h3>Cricket data and analytics</h3><p class="sub">Collected cricket data by web scraping. Analysed trends with Pandas and Matplotlib.</p><svg id="cric" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
   </div>
-  <p class="note">The booking chat and the churn, regression and cricket pictures are illustrations, not project data.</p>
+  <p class="note">The churn, regression and cricket pictures are illustrations, not project data.</p>
 </div></section>
 
 <section class="alt" id="skills"><div class="wrap">
@@ -284,4 +294,48 @@ $('cric').innerHTML=`<rect y="196" width="320" height="24" fill="#c9a26a"/><g fi
 
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('mail'));b.textContent='Email selected'}setTimeout(()=>b.textContent='Copy email',2000)});
 }</script>
+<script>
+(()=>{
+const T=[[1,2,'Window'],[2,2,'Window'],[3,4,'Window'],[4,4,'Patio'],[5,4,'Booth'],[6,6,'Window'],[7,6,'Patio'],[8,2,'Booth'],[9,4,'Center'],[10,6,'Center'],[11,8,'Patio'],[12,8,'Center']];
+const taken={6:[2,5,10],7:[1,4,7,9],8:[3,6,8,12],9:[5,7,11]},mine=[];
+const $=i=>document.getElementById(i),log=$('blog'),chips=$('bchips'),form=$('bform'),inp=$('bin'),steps=[...document.querySelectorAll('#booking-bot .steps li')];
+const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let party,time,busy=false;
+const add=e=>{log.append(e);log.scrollTop=log.scrollHeight;return e};
+const msg=(s,me)=>{const p=document.createElement('p');p.textContent=s;if(me)p.className='me';return add(p)};
+const step=n=>steps.forEach((s,i)=>s.classList.toggle('on',i===n));
+const opts=a=>chips.replaceChildren(...a.map(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);return b}));
+const isMine=n=>mine.some(m=>m[0]===n&&m[1]===time),free=n=>!taken[time].includes(n)&&!isMine(n);
+const lock=()=>log.querySelectorAll('.seats button').forEach(b=>b.disabled=true);
+function seats(){const d=document.createElement('div');d.className='seats';
+  T.filter(t=>t[1]>=party).forEach(([n,c,w])=>{const b=document.createElement('button'),s=document.createElement('small'),ok=free(n);b.type='button';b.textContent='T'+n;s.textContent=ok?w+', seats '+c:isMine(n)?'Yours':'Taken';b.append(s);if(!ok){b.disabled=true;b.className=isMine(n)?'mine':'no'}b.onclick=()=>send('Table T'+n);d.append(b)});add(d)}
+function ask(){
+  if(!party){msg('How many people is the table for?');return opts(['2 people','4 people','6 people','8 people'])}
+  if(!time){msg('What time tomorrow?');return opts(['6 PM','7 PM','8 PM','9 PM'])}
+  const f=T.filter(t=>t[1]>=party&&free(t[0]));
+  if(!f.length){msg('No table for '+party+' is empty at '+time+' PM. Try another time?');time=0;return opts(['6 PM','7 PM','8 PM','9 PM'])}
+  msg('Tables for '+party+' at '+time+' PM. Green ones are empty. Tap one to book it.');seats();opts(['Another time','Start again'])}
+function reply(s){
+  let q=s.toLowerCase();
+  if(/start again|book another/.test(q)){party=time=0;return ask()}
+  if(/another time/.test(q)){time=0;return ask()}
+  const tb=q.match(/\bt(?:able)?\s*t?0*(\d{1,2})\b/);
+  if(tb&&party&&time){const n=+tb[1],t=T.find(x=>x[0]===n);
+    if(!t){msg('There is no table T'+n+'.');return ask()}
+    if(t[1]<party){msg('T'+n+' seats only '+t[1]+'.');return ask()}
+    if(!free(n)){msg('T'+n+' is already taken at '+time+' PM.');return ask()}
+    mine.push([n,time]);msg('Booked. '+t[2]+' table T'+n+' is yours for '+party+', tomorrow at '+time+' PM.');party=time=0;return opts(['Book another table'])}
+  const tm=q.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/)||(party&&!time&&q.match(/\b(\d{1,2})\b/));
+  if(tm){q=q.replace(tm[0],' ');if(!taken[+tm[1]]||tm[3]==='am'||+tm[2]){time=0;msg('This demo has tables at 6, 7, 8 and 9 PM.')}else time=+tm[1]}
+  const pm=q.match(/\b(\d{1,3}|one|two|three|four|five|six|seven|eight)\b/);
+  if(pm){const n=W[pm[1]]||+pm[1];if(n<1||n>8)msg('Tables here seat 1 to 8 people.');else party=n}
+  ask()}
+function send(s){s=s.trim();if(busy||!s)return;busy=true;lock();chips.replaceChildren();msg(s,1);step(0);
+  const book=party&&time&&/\bt(able)?\s*t?\d/i.test(s),d=calm?0:350;
+  setTimeout(()=>step(1),d);setTimeout(()=>step(2),d*2);if(book)setTimeout(()=>step(3),d*3);
+  setTimeout(()=>{step(4);busy=false;reply(s)},d*(book?4:3))}
+form.onsubmit=e=>{e.preventDefault();if(busy)return;send(inp.value);inp.value=''};
+msg('Hi! I can book you a table for tomorrow.');ask();
+})();
+</script>
 </body></html>
