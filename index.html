@@ -82,6 +82,10 @@ nav b,nav li{flex:none}nav li a{display:flex;align-items:center;height:44px;padd
 .f .shot{align-self:end;height:clamp(300px,36vw,440px);overflow:hidden;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 18px 50px rgb(0 0 0/.18)}
 .f .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .f li{border-top:1px solid var(--line);padding-block:10px}.f ul{width:100%}
+.f .chat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:clamp(18px,2.4vw,32px);background:light-dark(#dfe9f3,#17212b);font-size:16px;line-height:1.4;height:auto;min-height:clamp(300px,36vw,440px)}
+.chat p{max-width:86%;padding:10px 15px;border-radius:18px;background:var(--tile)}.chat .me{align-self:flex-end;background:#0068d1;color:#fff}
+.chat div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(340px,86%)}
+.chat span{padding:9px 0;border-radius:10px;text-align:center;font-weight:600;background:#1d7a3a;color:#fff}.chat .no{background:light-dark(#c3ccd6,#33404d);color:light-dark(#4a5560,#aab6c2);text-decoration:line-through}
 .api{margin-top:auto;padding-block:24px 34px;display:grid;gap:9px;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .api li{display:flex;gap:12px;align-items:center}.api b{flex:none;width:74px;text-align:center;padding:4px 0;border-radius:7px;background:#0071e3;color:#fff;font-size:13px;font-weight:600}
 .api .p{background:#1d7a3a}.api .u{background:#9a5200}.api .d{background:#c9251b}
@@ -180,6 +184,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <ul class="sub"><li>Runs on a local language model through Ollama</li><li>PostgreSQL row-level security limits each patient to their own record</li><li>Built with FastAPI on a synthetic dataset of 278,701 patients</li></ul>
       <a href="https://github.com/M-R-Sabbir/Medical_bot_AI/tree/main/hospital_chatbot_handoff">View on GitHub ›</a></div>
       <div class="shot"><img src="img/carepath.jpg" width="1520" height="920" alt="CarePath login screen with a notice that it gives guidance, not medical advice"></div></article>
+    <article class="f"><div class="stack"><h3>Restaurant booking bot</h3><p>A Telegram bot that takes restaurant bookings automatically. Customers message the restaurant and book a table in the same chat.</p>
+      <ul class="sub"><li>Shows which tables are empty and which ones the customer can book</li><li>Makes the booking from the conversation, without staff stepping in</li><li>Built with n8n, an AI agent and Telegram</li></ul></div>
+      <div class="shot chat" role="img" aria-label="Illustration of a Telegram chat: a customer asks for a table for four, the bot shows which tables are free, and the customer books table 6"><p class="me">Hi, a table for 4 tomorrow at 7 PM?</p><p>These tables are free at 7 PM:</p><div><span>T3</span><span class="no">T4</span><span>T6</span><span class="no">T7</span></div><p class="me">T6, please.</p><p>Done. Table T6 is booked for 4, tomorrow at 7 PM.</p></div></article>
   </div>
   <div class="proj">
     <div class="t"><h3>Patient records API</h3><p class="sub">A FastAPI learning project: create, read, sort, update and delete records, with Pydantic validation and automatic BMI.</p><a href="https://github.com/M-R-Sabbir/FastAPI_Learning-">View on GitHub ›</a>
@@ -188,7 +195,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <div class="t"><h3>E-commerce analysis and regression</h3><p class="sub">Cleaned and analysed e-commerce data. scikit-learn regression, evaluated with RMSE and R².</p><svg id="reg" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
     <div class="t"><h3>Cricket data and analytics</h3><p class="sub">Collected cricket data by web scraping. Analysed trends with Pandas and Matplotlib.</p><svg id="cric" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
   </div>
-  <p class="note">The churn, regression and cricket pictures are illustrations, not project data.</p>
+  <p class="note">The booking chat and the churn, regression and cricket pictures are illustrations, not project data.</p>
 </div></section>
 
 <section class="alt" id="skills"><div class="wrap">
