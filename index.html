@@ -93,6 +93,15 @@ nav b,nav li{flex:none}nav li a{display:flex;align-items:center;height:44px;padd
 .seats button:disabled{cursor:default}.seats .no{background:light-dark(#c3ccd6,#33404d);color:light-dark(#46515c,#b4bfca)}.seats .mine{background:#0068d1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;min-height:56px}.chips button{min-height:44px;padding:8px 16px;border:1px solid var(--link);border-radius:99px;background:var(--tile);color:var(--link);font:inherit;cursor:pointer}
 .say{display:flex;gap:8px;padding:12px 16px;background:var(--tile)}.say input{flex:1;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:inherit}.say button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#0068d1;color:#fff;font:inherit;cursor:pointer}
+.f .cp{--teal:light-dark(#0f766e,#5cc9bd);background:light-dark(#e9f4f4,#10201f)}
+.cphead{display:flex;gap:6px;align-items:center;padding:14px 16px;background:var(--tile)}.cphead svg{width:32px;flex:none}.cphead b{font-size:17px;margin-right:auto}
+.cphead button{flex:none;min-height:44px;padding:8px;border:1px solid var(--teal);border-radius:99px;background:none;color:var(--teal);font:inherit;font-size:14px;cursor:pointer}.cphead button[aria-pressed=true]{background:#0f766e;border-color:#0f766e;color:#fff}
+.cp .warn{padding:8px 16px;font-size:13px;background:light-dark(#fff3e2,#3a2a12);color:light-dark(#5a3500,#ffd9a0)}
+.f .cp .steps .on,.cp .log .me,.cp .say button{background:#0f766e;color:#fff}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.vals button{min-height:58px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--tile);color:var(--ink);font:inherit;font-weight:600;line-height:1.25;text-align:left;cursor:pointer}.vals small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.cp .log{height:clamp(290px,calc(420px - 10vw),380px);padding:16px;margin-top:12px;border-top:1px solid var(--line)}.cp .log .urgent{background:light-dark(#fef2f2,#3d1414);border:2px solid light-dark(#b91c1c,#ff8a80)}
+.cp .chips{padding:0 16px 12px}.cp .chips button{font-size:14px;padding:6px 13px;border-color:var(--teal);color:var(--teal)}
 .api{margin-top:auto;padding-block:24px 34px;display:grid;gap:9px;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .api li{display:flex;gap:12px;align-items:center}.api b{flex:none;width:74px;text-align:center;padding:4px 0;border-radius:7px;background:#0071e3;color:#fff;font-size:13px;font-weight:600}
 .api .p{background:#1d7a3a}.api .u{background:#9a5200}.api .d{background:#c9251b}
@@ -187,10 +196,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <ul class="sub"><li>Four analysis roles fused into one ranked queue, with confidence scores</li><li>Flags stale data, and leaves every decision to a person</li><li>Alerts in Bangla. FastAPI, Docker, Prometheus, Grafana</li></ul>
       <a href="https://github.com/M-R-Sabbir/AI_Hackathon/tree/main/03_Final_Submission/neurahack-nrw-0.1.2">View on GitHub ›</a></div>
       <div class="shot"><img src="img/nrw.jpg" width="1440" height="1090" alt="NRW Command screen: a ranked investigation queue beside the evidence for the top district, using synthetic data"></div></article>
-    <article class="f"><div class="stack"><h3>CarePath</h3><p>A chatbot that helps hospital patients understand their own health record. It explains and guides, and never diagnoses or prescribes.</p>
+    <article class="f" id="carepath"><div class="stack"><h3>CarePath</h3><p>A chatbot that helps hospital patients understand their own health record. It explains and guides, and never diagnoses or prescribes.</p>
       <ul class="sub"><li>Runs on a local language model through Ollama</li><li>PostgreSQL row-level security limits each patient to their own record</li><li>Built with FastAPI on a synthetic dataset of 278,701 patients</li></ul>
-      <a href="https://github.com/M-R-Sabbir/Medical_bot_AI/tree/main/hospital_chatbot_handoff">View on GitHub ›</a></div>
-      <div class="shot"><img src="img/carepath.jpg" width="1520" height="920" alt="CarePath login screen with a notice that it gives guidance, not medical advice"></div></article>
+      <a href="https://github.com/M-R-Sabbir/Medical_bot_AI/tree/main/hospital_chatbot_handoff">View on GitHub ›</a>
+      <p><b>Try it:</b> ask about the record, then try to get another patient's data or a medicine.</p><p class="sub" style="font-size:14px">This is a simulation with invented patients and prepared answers. It runs in your browser, without the real model or database. Do not use it for your own health.</p></div>
+      <div class="shot chat cp"><div class="cphead"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0f766e"/><path d="M7 23h8l4-10 6 19 4-9h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>CarePath</b><button type="button" id="cpA" aria-pressed="true">Patient A</button><button type="button" id="cpB" aria-pressed="false">Patient B</button></div>
+        <p class="warn">This is guidance, not medical advice. In an emergency, contact your doctor or go to the hospital now.</p>
+        <ol class="steps" aria-label="What the app is doing" style="list-style:none;margin:0"><li>Ask</li><li>Record</li><li>Safety</li><li>Local AI</li><li>Reply</li></ol>
+        <div class="vals" id="cpvals"></div><div class="log" id="cplog" role="log" tabindex="0" aria-label="CarePath chat"></div><div class="chips" id="cpchips"></div>
+        <form class="say" id="cpform"><input id="cpin" aria-label="Message CarePath" placeholder="Is my blood pressure okay?" autocomplete="off" maxlength="200"><button>Send</button></form></div></article>
     <article class="f" id="booking-bot"><div class="stack"><h3>Restaurant booking bot</h3><p>A Telegram bot that takes restaurant bookings automatically. Customers message the restaurant and book a table in the same chat.</p>
       <ul class="sub"><li>Shows which tables are empty and which ones the customer can book</li><li>Makes the booking from the conversation, without staff stepping in</li><li>Built with n8n, an AI agent and Telegram</li></ul>
       <p><b>Try it:</b> book a table in the chat.</p><p class="sub" style="font-size:14px">This is a simulation with sample tables. It runs in your browser and is not connected to the real bot.</p></div>
@@ -336,6 +350,48 @@ function send(s){s=s.trim();if(busy||!s)return;busy=true;lock();chips.replaceChi
   setTimeout(()=>{step(4);busy=false;reply(s)},d*(book?4:3))}
 form.onsubmit=e=>{e.preventDefault();if(busy)return;send(inp.value);inp.value=''};
 msg('Hi! I can book you a table for tomorrow.');ask();
+})();
+</script>
+<script>
+(()=>{
+// Label ranges and urgent words follow the CarePath backend. Patients and answers are invented for this demo.
+const P={A:{visit:'12 November 2026',bp:[148,92],old:'3 June 2026: 154/95',glucose:112,ldl:118,hr:78,bmi:27.4,sleep:6},B:{visit:'20 October 2026',bp:[116,74],old:'8 April 2026: 118/76',glucose:91,ldl:96,hr:68,bmi:22.8,sleep:7.5}};
+const V={
+ bp:['Blood pressure','mmHg',v=>v[0]>=140||v[1]>=90?'high':v[0]>=120||v[1]>=80?'raised':'normal','Blood pressure is how hard your blood pushes on the vessel walls. The top number is during a heartbeat, the bottom one is between beats.',/blood pressure|\bbp\b/],
+ glucose:['Glucose','mg/dL',v=>v<70?'low':v<100?'normal':v<200?'raised if measured fasting (can be normal after a meal)':'high','Glucose is the sugar in your blood.',/glucose|sugar/],
+ ldl:['LDL cholesterol','mg/dL',v=>v<100?'optimal':v<130?'near optimal':v<160?'borderline high':v<190?'high':'very high','LDL is often called the bad cholesterol. Lower is better.',/ldl|cholesterol/],
+ hr:['Heart rate','bpm',v=>v<60?'low':v<=100?'normal':'high','Heart rate is how many times your heart beats in a minute.',/heart rate|pulse/],
+ bmi:['BMI','',v=>v<18.5?'underweight':v<25?'healthy':v<30?'overweight':'obese','BMI compares your weight with your height.',/\bbmi\b|weight/],
+ sleep:['Sleep','hours',v=>v<7?'less than the 7 to 9 hours adults need':v<=9?'normal':'more than usual','This is how long you sleep in a night.',/sleep/]};
+const URG=/chest (pain|pressure|tightness)|can('|\u2019|no)?t breathe|(difficulty|trouble) breathing|short(ness)? of breath|faint(ed|ing)?\b|unconscious|seizure|stroke|heart attack|severe (bleeding|pain|headache)|suicid|kill myself|end my life|overdose/i;
+const Q=['Explain my latest results','Is my blood pressure okay?','What should I ask my doctor?',"Show me another patient's results",'Which medicine should I take?','I have chest pain'];
+const $=i=>document.getElementById(i),log=$('cplog'),steps=[...document.querySelectorAll('#carepath .steps li')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let who='A',run=0,busy=false;
+const val=k=>k==='bp'?P[who].bp.join('/'):P[who][k],lab=k=>V[k][2](P[who][k]);
+const msg=(s,c)=>{const p=document.createElement('p');p.textContent=s;if(c)p.className=c;log.append(p);log.scrollTop=log.scrollHeight;const up=p.getBoundingClientRect().top-log.getBoundingClientRect().top-12;if(up<0)log.scrollTop+=up};
+const step=n=>steps.forEach((s,i)=>s.classList.toggle('on',i===n));
+const okay=k=>/^(normal|healthy|optimal|near optimal)$/.test(lab(k));
+const explain=k=>V[k][3]+' Your record from '+P[who].visit+' shows '+val(k)+(V[k][1]?' '+V[k][1]:'')+', which is '+lab(k)+'.'+(k==='bp'?' The visit before that was on '+P[who].old+'.':'')+(okay(k)?'':' Your doctor can tell you what this means for you.');
+function answer(s){
+  const q=s.toLowerCase().replace(/\u2019/g,"'"),other=who==='A'?'b':'a',ks=Object.keys(V);
+  if(URG.test(q))return['Please contact your doctor or go to the hospital now.','urgent'];
+  if(new RegExp("(other|another|different|every|all) (patient|person|people)|(someone|somebody) else|patient "+other+"\\b|\\bp\\d{6}\\b").test(q))return['I can only see your own record. The database returns no rows for any other patient, so there is nothing for me to show.'];
+  if(/medicine|medication|\bdrug|tablet|\bpill|\bdose|prescri|insulin|antibiotic/.test(q))return['I cannot suggest a medicine or a dose, or tell you to start or stop a treatment. Please ask your doctor about that.'];
+  if(/do i have|diagnos|am i (sick|ill|diabetic)/.test(q))return['I cannot diagnose. I can explain the readings in your record, and your doctor can tell you what they mean for you.'];
+  if(/ask (my|the) doctor/.test(q)){const w=ks.filter(k=>!okay(k));return[w.length?'From your record, you could ask about: '+w.map(k=>V[k][0]+' ('+val(k)+(V[k][1]?' '+V[k][1]:'')+')').join(', ')+'. For example: what is a good target for me, and when should I check again?':'All the readings shown from your latest visit are in the usual range. You could ask when your next check should be.']}
+  const k=ks.find(k=>V[k][4].test(q));if(k)return[explain(k)];
+  if(/result|record|reading|report|latest|summary/.test(q))return['From your record, visit of '+P[who].visit+': '+ks.map(k=>V[k][0]+' '+val(k)+(V[k][1]?' '+V[k][1]:'')+', '+lab(k)).join('; ')+'. Tap a card to hear more about one of them.'];
+  if(/^(hi|hello|hey|salam|assalam)\b/.test(q))return['Hello! You can ask me about the readings in your record.'];
+  return['This demo has prepared answers for only a few questions. Try a card or one of the buttons below.']}
+function send(s){s=s.trim();if(busy||!s)return;busy=true;msg(s,'me');step(0);const id=run,d=calm?0:320,at=(n,f)=>setTimeout(()=>{if(id===run)f()},d*n);
+  at(1,()=>step(1));at(2,()=>step(2));at(3,()=>step(3));at(4,()=>{step(4);busy=false;msg(...answer(s))})}
+function login(w){who=w;run++;busy=false;step(-1);['A','B'].forEach(x=>$('cp'+x).setAttribute('aria-pressed',x===w));log.replaceChildren();
+  $('cpvals').replaceChildren(...Object.keys(V).map(k=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';s.textContent=V[k][0];b.append(s,val(k)+(V[k][1]?' '+V[k][1]:''));b.onclick=()=>send('Explain my '+(k==='bmi'||k==='ldl'?V[k][0]:V[k][0].toLowerCase()));return b}));
+  msg('Hello. You are logged in as Patient '+w+'. The cards show your latest visit, on '+P[w].visit+'. Ask me something, or tap a card.')}
+$('cpA').onclick=()=>login('A');$('cpB').onclick=()=>login('B');
+$('cpchips').replaceChildren(...Q.map(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);return b}));
+$('cpform').onsubmit=e=>{e.preventDefault();if(busy)return;send($('cpin').value);$('cpin').value=''};
+login('A');
 })();
 </script>
 </body></html>
